@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://dkein7iqgmk5b"]
+
+[ext_resource type="Script" uid="uid://dpqv07ujrd1kj" path="res://cookware/cookware.gd" id="1_iu6df"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8fv0g"]
+size = Vector3(0.9, 0.9, 0.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8fv0g"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_on4cf"]
+
+[node name="Cookware" type="StaticBody3D"]
+collision_layer = 16
+script = ExtResource("1_iu6df")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_8fv0g")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_8fv0g")
+
+[node name="Area3D" type="Area3D" parent="."]
+collision_layer = 16
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("BoxShape3D_on4cf")

@@ -1,0 +1,30 @@
+[gd_scene load_steps=6 format=3 uid="uid://cvovdknir37qt"]
+
+[ext_resource type="Script" uid="uid://b45a2e5r645nc" path="res://player.gd" id="1_4flbx"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_3h184"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3h184"]
+albedo_color = Color(0.925224, 0.598698, 0.0829964, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3h184"]
+material = SubResource("StandardMaterial3D_3h184")
+size = Vector3(0.6, 0.4, 0.2)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3h184"]
+
+[node name="Player" type="CharacterBody3D"]
+collision_mask = 19
+script = ExtResource("1_4flbx")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_3h184")
+
+[node name="Face" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -0.5)
+mesh = SubResource("BoxMesh_3h184")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_3h184")

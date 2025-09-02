@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="RecipeItem" load_steps=6 format=3 uid="uid://dmlo42nf3doh3"]
+
+[ext_resource type="Resource" uid="uid://b8pyr8jsuuxu8" path="res://recipe/tomato.tres" id="1_h6aos"]
+[ext_resource type="Script" uid="uid://cobhnb266wtao" path="res://cooking/recipe_item.gd" id="1_ib4qs"]
+[ext_resource type="Script" uid="uid://b3p5o1w8q3e7b" path="res://cooking/cook_process.gd" id="2_ieyka"]
+
+[sub_resource type="Resource" id="Resource_56px7"]
+script = ExtResource("2_ieyka")
+time = 3.0
+function = 3
+metadata/_custom_type_script = "uid://b3p5o1w8q3e7b"
+
+[sub_resource type="Resource" id="Resource_h6aos"]
+script = ExtResource("2_ieyka")
+time = 5.0
+function = 5
+metadata/_custom_type_script = "uid://b3p5o1w8q3e7b"
+
+[resource]
+script = ExtResource("1_ib4qs")
+ingredients = ExtResource("1_h6aos")
+current_function = 0
+process_sequence = Array[ExtResource("2_ieyka")]([SubResource("Resource_56px7"), SubResource("Resource_h6aos")])
+metadata/_custom_type_script = "uid://cobhnb266wtao"

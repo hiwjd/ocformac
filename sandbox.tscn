@@ -1,0 +1,56 @@
+[gd_scene load_steps=10 format=3 uid="uid://dqc0k3wbd4vud"]
+
+[ext_resource type="Texture2D" uid="uid://bh6qjth40kwn7" path="res://assets/prototype-texture-with-size.png" id="1_3h184"]
+[ext_resource type="PackedScene" uid="uid://cvovdknir37qt" path="res://player.tscn" id="2_p7lbm"]
+[ext_resource type="PackedScene" uid="uid://nxldogaqw0jj" path="res://cookware/refrigerator/refrigerator_bun.tscn" id="4_rvmsc"]
+[ext_resource type="PackedScene" uid="uid://dkein7iqgmk5b" path="res://cookware/cookware.tscn" id="5_rjrbw"]
+[ext_resource type="PackedScene" uid="uid://dh2i8w1qyur7f" path="res://cookware/refrigerator/refrigerator_tomato.tscn" id="9_tctsc"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_cojph"]
+sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+
+[sub_resource type="Sky" id="Sky_p7lbm"]
+sky_material = SubResource("ProceduralSkyMaterial_cojph")
+
+[sub_resource type="Environment" id="Environment_rvmsc"]
+background_mode = 2
+sky = SubResource("Sky_p7lbm")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cojph"]
+albedo_texture = ExtResource("1_3h184")
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[node name="Sandbox" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_rvmsc")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 14, 17)
+fov = 45.0
+
+[node name="Ground" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+collision_layer = 2
+size = Vector3(20, 1, 20)
+material = SubResource("StandardMaterial3D_cojph")
+
+[node name="Player" parent="." instance=ExtResource("2_p7lbm")]
+
+[node name="Table" parent="." instance=ExtResource("5_rjrbw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.5, 7)
+
+[node name="RefrigeratorTomato" parent="." instance=ExtResource("9_tctsc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 7)
+
+[node name="RefrigeratorBun" parent="." instance=ExtResource("4_rvmsc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.5, 7)

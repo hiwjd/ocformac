@@ -1,0 +1,11 @@
+[gd_scene load_steps=4 format=3 uid="uid://nxldogaqw0jj"]
+
+[ext_resource type="PackedScene" uid="uid://c4n3wpulerqt3" path="res://cookware/refrigerator/refrigerator.tscn" id="1_4pvi2"]
+[ext_resource type="Texture2D" uid="uid://bngoqwcva68on" path="res://assets/bun.png" id="2_ojo6k"]
+[ext_resource type="Resource" uid="uid://dj7yk1lxoe0hj" path="res://recipe/bun_ri.tres" id="2_ptqdm"]
+
+[node name="RefrigeratorBun" instance=ExtResource("1_4pvi2")]
+recipe_item = ExtResource("2_ptqdm")
+
+[node name="Decal" parent="." index="3"]
+texture_albedo = ExtResource("2_ojo6k")
