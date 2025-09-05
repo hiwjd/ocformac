@@ -1,10 +1,13 @@
-[gd_scene load_steps=10 format=3 uid="uid://dqc0k3wbd4vud"]
+[gd_scene load_steps=13 format=3 uid="uid://dqc0k3wbd4vud"]
 
 [ext_resource type="Texture2D" uid="uid://bh6qjth40kwn7" path="res://assets/prototype-texture-with-size.png" id="1_3h184"]
 [ext_resource type="PackedScene" uid="uid://cvovdknir37qt" path="res://player.tscn" id="2_p7lbm"]
-[ext_resource type="PackedScene" uid="uid://nxldogaqw0jj" path="res://cookware/refrigerator/refrigerator_bun.tscn" id="4_rvmsc"]
-[ext_resource type="PackedScene" uid="uid://dkein7iqgmk5b" path="res://cookware/cookware.tscn" id="5_rjrbw"]
-[ext_resource type="PackedScene" uid="uid://dh2i8w1qyur7f" path="res://cookware/refrigerator/refrigerator_tomato.tscn" id="9_tctsc"]
+[ext_resource type="PackedScene" uid="uid://nxldogaqw0jj" path="res://cooking/station/refrigerator/refrigerator_bun.tscn" id="4_rvmsc"]
+[ext_resource type="PackedScene" uid="uid://bg7n5rnqa5o8j" path="res://cooking/station/station.tscn" id="5_rjrbw"]
+[ext_resource type="PackedScene" uid="uid://cr2tvxtaronm7" path="res://cooking/station/cutting_board.tscn" id="6_ypj6x"]
+[ext_resource type="PackedScene" uid="uid://d4dktvp4pvayh" path="res://cooking/station/stove.tscn" id="7_44b12"]
+[ext_resource type="PackedScene" uid="uid://cv6vvq0wlqfhw" path="res://cooking/cookware/pan.tscn" id="8_0fpt2"]
+[ext_resource type="PackedScene" uid="uid://dh2i8w1qyur7f" path="res://cooking/station/refrigerator/refrigerator_tomato.tscn" id="9_tctsc"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_cojph"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -46,11 +49,24 @@ material = SubResource("StandardMaterial3D_cojph")
 
 [node name="Player" parent="." instance=ExtResource("2_p7lbm")]
 
-[node name="Table" parent="." instance=ExtResource("5_rjrbw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.5, 7)
+[node name="Station" parent="." instance=ExtResource("5_rjrbw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.5, 6)
 
 [node name="RefrigeratorTomato" parent="." instance=ExtResource("9_tctsc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.5, 6)
 
 [node name="RefrigeratorBun" parent="." instance=ExtResource("4_rvmsc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.5, 7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.5, 6)
+
+[node name="CuttingBoard" parent="." instance=ExtResource("6_ypj6x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, 6)
+
+[node name="Stove" parent="." node_paths=PackedStringArray("_item") instance=ExtResource("7_44b12")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, 6)
+_item = NodePath("../Pan")
+
+[node name="Station2" parent="." instance=ExtResource("5_rjrbw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.5, 6)
+
+[node name="Pan" parent="." instance=ExtResource("8_0fpt2")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2, 1.1, 6)

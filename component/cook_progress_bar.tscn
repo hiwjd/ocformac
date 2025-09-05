@@ -1,0 +1,34 @@
+[gd_scene load_steps=5 format=3 uid="uid://c45afsqbx4xec"]
+
+[ext_resource type="Script" uid="uid://bgwof77q14vf4" path="res://component/cook_progress_bar.gd" id="1_pou6e"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_pou6e"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pou6e"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fgmjv"]
+bg_color = Color(0.313726, 0.701961, 0.203922, 1)
+
+[node name="CookProgressBar" type="Sprite3D"]
+no_depth_test = true
+texture = SubResource("ViewportTexture_pou6e")
+script = ExtResource("1_pou6e")
+
+[node name="Timer" type="Timer" parent="."]
+
+[node name="SubViewport" type="SubViewport" parent="."]
+transparent_bg = true
+size = Vector2i(128, 32)
+
+[node name="ProgressBar" type="ProgressBar" parent="SubViewport"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 1
+theme_override_styles/background = SubResource("StyleBoxFlat_pou6e")
+theme_override_styles/fill = SubResource("StyleBoxFlat_fgmjv")
+max_value = 1.0
+show_percentage = false

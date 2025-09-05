@@ -1,0 +1,12 @@
+[gd_scene load_steps=4 format=3 uid="uid://dh2i8w1qyur7f"]
+
+[ext_resource type="PackedScene" uid="uid://c4n3wpulerqt3" path="res://cooking/station/refrigerator/refrigerator.tscn" id="1_2npu1"]
+[ext_resource type="Resource" uid="uid://dmlo42nf3doh3" path="res://cooking/recipe/tomato_ri.tres" id="3_tuxcr"]
+[ext_resource type="Texture2D" uid="uid://danfsri1qle2j" path="res://assets/tomato.png" id="5_272dl"]
+
+[node name="RefrigeratorTomato" instance=ExtResource("1_2npu1")]
+recipe_item = ExtResource("3_tuxcr")
+function = 0
+
+[node name="Decal" parent="." index="3"]
+texture_albedo = ExtResource("5_272dl")

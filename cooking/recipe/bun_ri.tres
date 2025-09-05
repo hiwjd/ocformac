@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="RecipeItem" load_steps=4 format=3 uid="uid://dj7yk1lxoe0hj"]
+
+[ext_resource type="Resource" uid="uid://cmkc3xkpaxes4" path="res://cooking/recipe/bun.tres" id="1_2aehh"]
+[ext_resource type="Script" uid="uid://b3p5o1w8q3e7b" path="res://cooking/cook_process.gd" id="1_aib46"]
+[ext_resource type="Script" uid="uid://cobhnb266wtao" path="res://cooking/recipe/recipe_item.gd" id="2_2aehh"]
+
+[resource]
+script = ExtResource("2_2aehh")
+ingredients = ExtResource("1_2aehh")
+current_function = 0
+process_sequence = Array[ExtResource("1_aib46")]([])
+metadata/_custom_type_script = "uid://cobhnb266wtao"

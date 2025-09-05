@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3 uid="uid://wanhq7147sy3"]
+
+[ext_resource type="PackedScene" uid="uid://cvtchhj21r7cv" path="res://cooking/item.tscn" id="1_f2m3c"]
+[ext_resource type="Script" uid="uid://ci45wn8l7sjuk" path="res://cooking/cookware/cookware.gd" id="2_dp1tp"]
+
+[node name="Cookware" instance=ExtResource("1_f2m3c")]
+script = ExtResource("2_dp1tp")

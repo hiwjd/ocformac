@@ -1,0 +1,21 @@
+[gd_scene load_steps=6 format=3 uid="uid://d4dktvp4pvayh"]
+
+[ext_resource type="PackedScene" uid="uid://bg7n5rnqa5o8j" path="res://cooking/station/station.tscn" id="1_b1r2r"]
+[ext_resource type="Texture2D" uid="uid://dwpikk443yhyb" path="res://assets/stove.png" id="2_6r34d"]
+[ext_resource type="Script" uid="uid://crh0cbuxhpndh" path="res://cooking/station/stove.gd" id="2_36835"]
+[ext_resource type="PackedScene" uid="uid://c45afsqbx4xec" path="res://component/cook_progress_bar.tscn" id="4_lmvo0"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_7avos"]
+viewport_path = NodePath("SubViewport")
+
+[node name="Stove" instance=ExtResource("1_b1r2r")]
+script = ExtResource("2_36835")
+function = 4
+
+[node name="Decal" type="Decal" parent="." index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+size = Vector3(1, 0.01, 1)
+texture_albedo = ExtResource("2_6r34d")
+
+[node name="CookProgressBar" parent="." index="4" instance=ExtResource("4_lmvo0")]
+texture = SubResource("ViewportTexture_7avos")

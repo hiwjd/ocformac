@@ -1,0 +1,28 @@
+[gd_scene load_steps=6 format=3 uid="uid://bg7n5rnqa5o8j"]
+
+[ext_resource type="PackedScene" uid="uid://cvtchhj21r7cv" path="res://cooking/item.tscn" id="1_po005"]
+[ext_resource type="Script" uid="uid://deiwwgwrcxdj8" path="res://cooking/station/station.gd" id="1_ubyow"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_po005"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ptsb7"]
+size = Vector3(0.9, 0.9, 0.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_po005"]
+
+[node name="Station" instance=ExtResource("1_po005")]
+script = ExtResource("1_ubyow")
+function = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." index="0"]
+mesh = SubResource("BoxMesh_po005")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="1"]
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0"]
+shape = SubResource("BoxShape3D_ptsb7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0"]
+shape = SubResource("BoxShape3D_po005")

@@ -1,0 +1,31 @@
+[gd_scene load_steps=7 format=3 uid="uid://bce6p1u503mtl"]
+
+[ext_resource type="PackedScene" uid="uid://gxrxwwvbiw6g" path="res://cooking/ingredient/ingredient.tscn" id="1_5lufx"]
+[ext_resource type="Texture2D" uid="uid://danfsri1qle2j" path="res://assets/tomato.png" id="2_locas"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n83vi"]
+albedo_texture = ExtResource("2_locas")
+
+[sub_resource type="SphereMesh" id="SphereMesh_65u0h"]
+material = SubResource("StandardMaterial3D_n83vi")
+radius = 0.4
+height = 0.8
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_5lufx"]
+radius = 0.4
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_n83vi"]
+radius = 0.3
+
+[node name="Tomato" instance=ExtResource("1_5lufx")]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." index="0"]
+mesh = SubResource("SphereMesh_65u0h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0"]
+shape = SubResource("SphereShape3D_5lufx")
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." index="2"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" index="0"]
+shape = SubResource("SphereShape3D_n83vi")
