@@ -6,6 +6,9 @@ const JUMP_VELOCITY = 4.5
 
 @export var turn_speed: float = 10.0
 
+# 交互管理器
+var interaction_manager = InteractionManager.new()
+
 var current_focus_item: Item:
 	set(v):
 		if v is Cookware and current_focus_item is Station:
@@ -16,50 +19,11 @@ var current_hold_item: Item:
 	set(v):
 		current_hold_item = v
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("pick_put"):
-		if current_hold_item:
-			print("放下")
-			if current_focus_item is Station:
-				if current_focus_item.put(current_hold_item):
-					current_hold_item = null
-			elif current_focus_item is Cookware:
-				if current_focus_item.put(current_hold_item):
-					current_hold_item = null
-			else:
-				print("放到地上")
-				remove_child(current_hold_item)
-				get_tree().current_scene.add_child(current_hold_item)
-				var forward = -transform.basis.z.normalized()
-				current_hold_item.global_position = global_position + forward * 3.0
-				current_hold_item = null
-		elif current_focus_item:
-			print("看着某个东西")
-			if current_focus_item is Station:
-				print("从桌上拿起来")
-				current_hold_item = current_focus_item.take()
-				if current_hold_item == null:
-					return
-				current_hold_item.get_parent().remove_child(current_hold_item)
-				add_child(current_hold_item)
-				current_hold_item.global_position = global_position + Vector3(0, 2.6, 0)
-				
-				print("class_name = ", current_hold_item.get_class())
-				var x = current_hold_item.find_child("RigidBody3D", true)
-				if x is RigidBody3D:
-					x.freeze_mode = RigidBody3D.FREEZE_MODE_KINEMATIC
-					x.freeze = true
-					print("fewfwfewfjeiwjfewjfwe")
-			elif current_focus_item is Item:
-				print("拿起东西")
-				current_hold_item = current_focus_item
-				current_hold_item.get_parent().remove_child(current_hold_item)
-				add_child(current_hold_item)
-				current_hold_item.global_position = global_position + Vector3(0, 2.5, 0)
-				print("class_name = ", current_hold_item.get_class())
-				if current_hold_item.find_child("RigidBody3D", true) is RigidBody3D:
-					print("fewfwfewfjeiwjfewjfwe")
-				#current_focus_item.queue_free()
+		# 使用交互管理器处理拿取/放置逻辑
+		interaction_manager.handle_pick_put_interaction(self)
+		
 	if Input.is_action_just_pressed("operate"):
 		if current_focus_item is Station:
 			print("操作")
