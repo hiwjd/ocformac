@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://dqc0k3wbd4vud"]
+[gd_scene load_steps=14 format=3 uid="uid://dqc0k3wbd4vud"]
 
 [ext_resource type="Texture2D" uid="uid://bh6qjth40kwn7" path="res://assets/prototype-texture-with-size.png" id="1_3h184"]
 [ext_resource type="PackedScene" uid="uid://cvovdknir37qt" path="res://player.tscn" id="2_p7lbm"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://cr2tvxtaronm7" path="res://cooking/station/cutting_board.tscn" id="6_ypj6x"]
 [ext_resource type="PackedScene" uid="uid://d4dktvp4pvayh" path="res://cooking/station/stove.tscn" id="7_44b12"]
 [ext_resource type="PackedScene" uid="uid://cv6vvq0wlqfhw" path="res://cooking/cookware/pan.tscn" id="8_0fpt2"]
+[ext_resource type="PackedScene" uid="uid://yl6i3e28bc6m" path="res://cooking/cookware/plate.tscn" id="9_igx0j"]
 [ext_resource type="PackedScene" uid="uid://dh2i8w1qyur7f" path="res://cooking/station/refrigerator/refrigerator_tomato.tscn" id="9_tctsc"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_cojph"]
@@ -70,3 +71,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.5, 6)
 
 [node name="Pan" parent="." instance=ExtResource("8_0fpt2")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2, 1.1, 6)
+
+[node name="Plate" parent="." instance=ExtResource("9_igx0j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1, 3)
+
+[node name="Station3" parent="." node_paths=PackedStringArray("_item") instance=ExtResource("5_rjrbw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.5, 3)
+_item = NodePath("../Plate")
