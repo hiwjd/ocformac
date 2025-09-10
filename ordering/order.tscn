@@ -1,0 +1,64 @@
+[gd_scene load_steps=6 format=3 uid="uid://b5016ebgftjnu"]
+
+[ext_resource type="Script" uid="uid://cve4htyfly3wb" path="res://ordering/order.gd" id="1_fdygh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2ufpt"]
+content_margin_left = 10.0
+content_margin_right = 10.0
+bg_color = Color(0.137255, 0.690196, 0.619608, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0.0646965, 0.0646965, 0.0646965, 0.6)
+shadow_size = 3
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_fdygh"]
+font_size = 48
+
+[sub_resource type="LabelSettings" id="LabelSettings_mmwkn"]
+font_size = 36
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fdygh"]
+bg_color = Color(0.746024, 0.176972, 0.272485, 0.196078)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Order" type="MarginContainer"]
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+script = ExtResource("1_fdygh")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2ufpt")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="PanelContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Hamburger"
+label_settings = SubResource("LabelSettings_fdygh")
+horizontal_alignment = 1
+
+[node name="Detail" type="Label" parent="PanelContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Bun + Tomato"
+label_settings = SubResource("LabelSettings_mmwkn")
+horizontal_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="."]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_styles/fill = SubResource("StyleBoxFlat_fdygh")
+max_value = 1.0
+show_percentage = false
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true

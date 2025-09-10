@@ -18,8 +18,7 @@ func handle_interaction(player: Player, _hold_item: Item, focus_item: Item) -> b
 	
 	if taken_item != null:
 		# 将物品从原父节点移除并添加到玩家
-		taken_item.get_parent().remove_child(taken_item)
-		player.add_child(taken_item)
+		Util.reparent(taken_item, player)
 		taken_item.global_position = player.global_position + Vector3(0, 2.6, 0)
 		
 		# 处理物理体

@@ -8,6 +8,17 @@ class_name RecipeItem
 # 加工步骤
 @export var process_sequence: Array[CookProcess]
 
+func is_same(other: RecipeItem) -> bool:
+	if other == null:
+		return false
+	return ingredients.name == other.ingredients.name
+	
+func is_completed() -> bool:
+	var expect_function = Cooking.Function.NONE
+	if process_sequence.size() > 0:
+		expect_function = process_sequence[process_sequence.size() - 1].function
+	return expect_function == current_function
+
 func produce_item() -> Item:
 	var item: Item = _get_packed_scene().instantiate()
 	item.data = self.duplicate(true)

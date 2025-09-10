@@ -14,6 +14,7 @@ func _register_all_handlers():
 	handlers.append(PutItemHandler.new())
 	handlers.append(TakeItemHandler.new())
 	handlers.append(DropItemHandler.new())
+	handlers.append(MergeIngredientHandler.new())
 
 func _compare_priority(a, b) -> bool:
 	return a.get_priority() > b.get_priority()

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="RecipeItem" load_steps=3 format=3 uid="uid://tuxsk625hagr"]
+
+[ext_resource type="Script" uid="uid://b3p5o1w8q3e7b" path="res://cooking/cook_process.gd" id="1_8uj5o"]
+[ext_resource type="Script" uid="uid://cobhnb266wtao" path="res://cooking/recipe/recipe_item.gd" id="2_q82la"]
+
+[resource]
+script = ExtResource("2_q82la")
+current_function = 0
+process_sequence = Array[ExtResource("1_8uj5o")]([])
+metadata/_custom_type_script = "uid://cobhnb266wtao"

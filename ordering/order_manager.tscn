@@ -1,0 +1,19 @@
+[gd_scene load_steps=2 format=3 uid="uid://vbygmcb87l36"]
+
+[ext_resource type="Script" uid="uid://bq0pen45ci81c" path="res://ordering/order_manager.gd" id="1_l5ydi"]
+
+[node name="OrderManager" type="CanvasLayer"]
+script = ExtResource("1_l5ydi")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control"]
+layout_mode = 2
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 253.0
+offset_bottom = 148.0

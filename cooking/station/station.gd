@@ -38,8 +38,7 @@ func _put(v: Item) -> bool:
 		return false
 	if _item == null:
 		_item = v
-		_item.get_parent().remove_child(_item)
-		add_child(_item)
+		Util.reparent(_item, self)
 		_item.global_position = _item_pos()
 		return true
 	elif _item is Cookware:
