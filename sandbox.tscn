@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://dqc0k3wbd4vud"]
+[gd_scene load_steps=20 format=3 uid="uid://dqc0k3wbd4vud"]
 
 [ext_resource type="Texture2D" uid="uid://bh6qjth40kwn7" path="res://assets/prototype-texture-with-size.png" id="1_3h184"]
 [ext_resource type="Script" uid="uid://drty0t4c2m80t" path="res://sandbox.gd" id="1_tctsc"]
@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://dh2i8w1qyur7f" path="res://cooking/station/refrigerator/refrigerator_tomato.tscn" id="9_tctsc"]
 [ext_resource type="PackedScene" uid="uid://vbygmcb87l36" path="res://ordering/order_manager.tscn" id="13_nmhe3"]
 [ext_resource type="PackedScene" uid="uid://wf30bp0pci2u" path="res://cooking/station/serving_station.tscn" id="14_e4g4f"]
+[ext_resource type="PackedScene" uid="uid://ddyssuysa1ti8" path="res://cooking/station/plate_station.tscn" id="15_rgx3o"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_cojph"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -96,3 +97,10 @@ autostart = true
 
 [node name="ServingStation" parent="." instance=ExtResource("14_e4g4f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.5, 3)
+
+[node name="PlateStation" parent="." node_paths=PackedStringArray("_item") instance=ExtResource("15_rgx3o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.5, 0)
+_item = NodePath("../Plate2")
+
+[node name="Plate2" parent="." instance=ExtResource("9_igx0j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, 0)
