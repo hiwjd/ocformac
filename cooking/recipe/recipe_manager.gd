@@ -3,8 +3,8 @@ class_name RecipeManager
 
 var _recipes: Array[Recipe] = []
 
-func _init(_recipes: Array[Recipe]):
-	self._recipes = _recipes
+func _init(_rs: Array[Recipe]):
+	self._recipes = _rs
 	
 func is_recipe_complete(items: Array[RecipeItem]) -> bool:
 	for recipe in _recipes:

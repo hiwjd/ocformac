@@ -16,7 +16,7 @@ func _ready() -> void:
 	area_3d.body_entered.connect(_body_entered)
 	area_3d.body_exited.connect(_body_exited)
 	
-func _player_changed(player: Player) -> void:
+func _player_changed(_player: Player) -> void:
 	pass
 
 # 当其他对象堆叠到这个Item时的位置
@@ -24,13 +24,11 @@ func _item_pos() -> Vector3:
 	return Vector3.ZERO
 
 func _body_entered(other: Node3D) -> void:
-	#print("%s body_entered: %s" % [self, other])
 	if other is Player:
 		player = other
 		other.current_focus_item = self
 
 func _body_exited(other: Node3D) -> void:
-	#print("%s body_exited: %s" % [self, other])
 	if other is Player:
 		player = null
 		other.current_focus_item = null

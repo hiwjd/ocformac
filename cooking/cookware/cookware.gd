@@ -35,9 +35,7 @@ func item_process_time() -> float:
 func process_complete() -> void:
 	var item_data := _item.data
 	if item_data is RecipeItem:
-		var np: CookProcess = item_data.next_process()
 		item_data.move_to_next_process()
-		print("  _item.data: ", item_data)
 		_item.queue_free()
 		_item = null
 		_item = item_data.refresh_visual()

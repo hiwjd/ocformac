@@ -40,7 +40,7 @@ func _ready() -> void:
 	timer.autostart = false
 	timer.timeout.connect(_on_timer_timeout)
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	var r: float = timer.time_left / timer.wait_time
 	if !timer.is_stopped():
 		progress_bar.value = 1-r

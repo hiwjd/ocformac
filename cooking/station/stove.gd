@@ -18,9 +18,10 @@ func _item_changed(item: Item) -> void:
 		# 重置进度条
 		cook_progress_bar.reset()
 		
-func _player_changed(player: Player) -> void:
-	if player == null:
-		cook_progress_bar.pause()
+func _player_changed(_player: Player) -> void:
+	pass
+	#if _player == null:
+		#cook_progress_bar.pause()
 		
 func operate() -> bool:
 	if _item == null:
@@ -29,27 +30,14 @@ func operate() -> bool:
 	if _item is Cookware:
 		if _item.item_can_process(Cooking.Function.STOVE):
 			if cook_progress_bar.is_pause():
-				print("重启计时器: ", cook_progress_bar.time_left)
 				cook_progress_bar.unpause()
 				return true
 			if cook_progress_bar.is_stopped():
 				var time: float = _item.item_process_time()
-				print("开始计时器: ", time)
 				cook_progress_bar.start(time)
 				return true
 	return false
 
 func _on_completed() -> void:
-	print("操作到时")
 	if _item is Cookware:
 		_item.process_complete()
-	#var item_data = _item._item.data
-	#if item_data is RecipeItem:
-		#var np: CookProcess = item_data.next_process()
-		#item_data.move_to_next_process()
-		#print("  _item.data: ", item_data)
-		#_item._item.queue_free()
-		#_item._item = null
-		#_item._item = item_data.refresh_visual()
-		#_item.add_child(_item._item)
-		#_item._item.global_position = _item_pos()

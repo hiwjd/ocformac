@@ -13,9 +13,9 @@ var recipe: Recipe:
 	get():
 		return _recipe
 
-func setup(_recipe: Recipe, _time: float) -> void:
-	self._recipe = _recipe
-	self._time = _time
+func setup(_r: Recipe, _t: float) -> void:
+	self._recipe = _r
+	self._time = _t
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -25,11 +25,11 @@ func _ready() -> void:
 	timer.start(_time)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	progress_bar.value = 1 - timer.time_left / _time
 
 func _on_timer_timeout() -> void:
-	print("order timeout")
+	print("超时减分")
 	queue_free()
 	
 func _get_detail() -> String:

@@ -7,13 +7,13 @@ class_name Station
 func _ready() -> void:
 	super._ready()
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
 
 func _item_pos() -> Vector3:
 	return global_position + Vector3(0, 1, 0)
 	
-func _item_changed(v: Item) -> void:
+func _item_changed(_v: Item) -> void:
 	pass
 	
 func put(v: Item) -> bool:
