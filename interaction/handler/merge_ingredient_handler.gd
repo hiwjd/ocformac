@@ -63,6 +63,7 @@ func _merge_ingredient_to_cookware(_player: Player, ingredient: Ingredient, cook
 			cookware.take().queue_free()
 			# 放入合并后的食材
 			if cookware.put(merged_item):
+				_player.current_hold_item.queue_free()
 				_player.current_hold_item = null
 				print("食材合并成功")
 				return true
@@ -115,14 +116,18 @@ func _try_merge_items(item1: Item, item2: Item) -> Item:
 		var recipe_item1 = item1.data as RecipeItem
 		var recipe_item2 = item2.data as RecipeItem
 		
+		# todo
+		# 处理recipe_item1或者recipe_item2本身就是MixedRecipeItem的情况
+		
 		# 创建合并后的 RecipeItem
-		var merged_recipe_item = RecipeItem.new()
+		var merged_recipe_item = MixedRecipeItem.new()
+		merged_recipe_item.items = [recipe_item1, recipe_item2] as Array[RecipeItem]
 		merged_recipe_item.ingredients = _create_mixed_ingredients(recipe_item1.ingredients, recipe_item2.ingredients)
 		merged_recipe_item.current_function = Cooking.Function.NONE
-		var empty_process_sequence: Array[CookProcess] = []
-		merged_recipe_item.process_sequence = empty_process_sequence
+		#var empty_process_sequence: Array[CookProcess] = []
+		merged_recipe_item.process_sequence = [] as Array[CookProcess]
 		
-		return merged_recipe_item.produce_item()
+		return merged_recipe_item.refresh_visual()
 	return null
 
 # 手持烹饪器具(含食材)与站台烹饪器具(含食材)合并
